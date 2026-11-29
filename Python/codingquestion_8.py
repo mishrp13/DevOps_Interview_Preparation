@@ -19,7 +19,7 @@ def send_alert(usage):
         server.starttls()
         server.login(
             os.environ["SMTP_USER"],
-            os.environ["SMTP_PASSWORD"]
+                os.environ["SMTP_PASSWORD"]
         )
         server.send_message(msg)    
 
