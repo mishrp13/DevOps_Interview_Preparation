@@ -43,3 +43,25 @@ print("\n----- CPU MONITORING SUMMARY -----")
 print("Critical Servers:", critical_count)
 print("Warning Servers:", warning_count)
 print("Healthy Servers:", healthy_count)
+
+
+
+#--------------------------------------------
+
+
+
+import psutil
+
+# Get memory utilization
+memory = psutil.virtual_memory()
+
+ram_usage = memory.percent
+
+print("RAM Utilization:", ram_usage, "%")
+
+if ram_usage > 80:
+    print("CRITICAL: RAM usage is above 80%")
+
+else:
+    print("HEALTHY: RAM usage is normal")
+
