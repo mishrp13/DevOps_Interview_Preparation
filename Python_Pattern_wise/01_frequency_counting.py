@@ -34,3 +34,28 @@ for ch in s:
         break
 
 
+# You are given a single string containing names of products sold, separated by spaces.
+# Write a Python program to find the most frequently sold product and return it along with its frequency.
+
+# If multiple products have the same highest frequency, return the one that comes first in alphabetical order.
+
+def get_most_selling_product(sales: str) -> tuple[str, int]:
+    products = sales.split()
+
+    frequency = {}
+
+    for product in products:
+        frequency[product] = frequency.get(product, 0) + 1
+
+    max_count = max(frequency.values())
+
+    most_sold = sorted(
+        product for product, count in frequency.items()
+        if count == max_count
+    )
+
+    return (most_sold[0], max_count)
+
+sales = "Laptop Fridge AC Laptop Fridge Mobile Laptop"
+
+print(get_most_selling_product(sales))
